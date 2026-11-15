@@ -2,7 +2,7 @@
   "expo": {
     "name": "SCGS App",
     "slug": "mobile",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/images/scgs-logo.png",
     "scheme": "mobile",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.kingof64sqrs.mobile",
-      "versionCode": 3,
+      "versionCode": 4,
       "googleServicesFile": "./google-services.json"
     },
     "web": {
@@ -62,7 +62,8 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/d91f0f22-fc1d-436b-8520-f5fe1c00df7c"
+      "url": "https://u.expo.dev/d91f0f22-fc1d-436b-8520-f5fe1c00df7c",
+      "checkAutomatically": "NEVER"
     }
   }
 }

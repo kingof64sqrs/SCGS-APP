@@ -2,7 +2,8 @@ import 'react-native-gesture-handler';
 
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, Component, type ReactNode } from 'react';
+import { Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -10,6 +11,22 @@ import { AuthProvider, useAuth } from '@/context/auth-context';
 import { NotificationsProvider } from '@/context/notifications-context';
 import { ThemeModeProvider } from '@/context/theme-context';
 import { useTheme } from '@/hooks/use-theme';
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  render() {
+    if (this.state.error) {
+      return (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#fff' }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', marginBottom: 12, color: '#c00' }}>Something went wrong</Text>
+          <Text style={{ fontSize: 13, color: '#333', textAlign: 'center' }}>{String(this.state.error)}</Text>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 // Ensure the app always starts on the splash/index, not a dynamic route.
 export const unstable_settings = { initialRouteName: 'index' };
@@ -79,17 +96,19 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <ThemeModeProvider>
-          <AuthProvider>
-            <NotificationsProvider>
-              <RootNavigator />
-              <StatusBar style="auto" />
-            </NotificationsProvider>
-          </AuthProvider>
-        </ThemeModeProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <ErrorBoundary>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <ThemeModeProvider>
+            <AuthProvider>
+              <NotificationsProvider>
+                <RootNavigator />
+                <StatusBar style="auto" />
+              </NotificationsProvider>
+            </AuthProvider>
+          </ThemeModeProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </ErrorBoundary>
   );
 }
